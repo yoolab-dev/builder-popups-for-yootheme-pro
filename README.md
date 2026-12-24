@@ -94,7 +94,7 @@ tests/e2e/run.sh             # needs the sandbox, see tests/e2e/README.md
 ## Install
 
 Download `yoolab-builder-popups-for-yootheme-pro-wordpress-<version>.zip` or the `-joomla-` one from the
-[releases](https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases), then install it
+[releases](https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases), then install it
 (WordPress: Plugins → Add New → Upload; Joomla: System → Install → Extensions) and enable it.
 YOOtheme Pro must be the active theme / template; without it the plugin stays inert.
 

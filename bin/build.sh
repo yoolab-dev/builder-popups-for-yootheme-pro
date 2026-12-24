@@ -11,7 +11,7 @@ set -euo pipefail
 export TZ=UTC
 
 name=yoolab-builder-popups-for-yootheme-pro
-repo=https://github.com/yoolab-dev/builder-popups-for-yootheme-pro
+repo=https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 target="${1:-all}"
 version="${2:-0.0.0-dev}"

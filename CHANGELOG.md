@@ -16,6 +16,7 @@ All notable changes to this project are documented here. Versions follow [Semant
   YOOtheme Pro (the Joomla directory allows no company name there).
 - The Joomla package is distributed under the GPL (version 2 or later), as the Joomla Extensions
   Directory requires. The source code and the WordPress package stay MIT.
+- The repository is now `yoolab-dev/yoolab-builder-popups-for-yootheme-pro`; the old links redirect.
 - Release files are named `yoolab-builder-popups-for-yootheme-pro-<cms>-<version>.zip`.
 - PHP classes moved from the namespace `Popups` to `YoolabPopups`. Not a public API: the hooks, the
   events and `window.BuilderPopups` are unchanged.
@@ -417,16 +418,16 @@ First release, for WordPress and Joomla.
 
 Tested with YOOtheme Pro 5.0.56 on WordPress 7.1 and Joomla 6.2, PHP 8.4.
 
-[0.10.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.10.0
-[0.9.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.9.1
-[0.9.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.9.0
-[0.8.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.8.0
-[0.7.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.7.0
-[0.6.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.6.0
-[0.5.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.5.1
-[0.5.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.5.0
-[0.4.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.4.1
-[0.4.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.4.0
-[0.3.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.3.0
-[0.2.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.2.0
-[0.1.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.1.0
+[0.10.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.10.0
+[0.9.1]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.9.1
+[0.9.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.9.0
+[0.8.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.8.0
+[0.7.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.7.0
+[0.6.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.6.0
+[0.5.1]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.5.1
+[0.5.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.5.0
+[0.4.1]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.4.1
+[0.4.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.4.0
+[0.3.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.3.0
+[0.2.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.2.0
+[0.1.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.1.0

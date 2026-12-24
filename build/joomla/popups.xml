@@ -31,6 +31,6 @@
     <!-- Joomla's update feed: written by bin/build.sh and attached to every GitHub release, so
          "latest" always names the newest. No spaces or line breaks inside <server>. -->
     <updateservers>
-        <server type="extension" name="Yoolab Builder Popups for YOOtheme Pro">https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/latest/download/yoolab-builder-popups-for-yootheme-pro-joomla-update.xml</server>
+        <server type="extension" name="Yoolab Builder Popups for YOOtheme Pro">https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/latest/download/yoolab-builder-popups-for-yootheme-pro-joomla-update.xml</server>
     </updateservers>
 </extension>

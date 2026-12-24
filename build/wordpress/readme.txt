@@ -33,7 +33,7 @@ Requires YOOtheme Pro 5.0.60 or newer (older versions have known security flaws)
 
 YOOtheme and YOOtheme Pro are trademarks of YOOtheme GmbH. This plugin is not affiliated with or endorsed by YOOtheme GmbH; it only uses YOOtheme Pro's extension points and ships no YOOtheme code.
 
-Source code, issue tracker and Joomla package: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro
+Source code, issue tracker and Joomla package: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro
 
 = Privacy =
 
@@ -81,7 +81,7 @@ Delete the older copy only while the new one is active. Otherwise the Site-wide 
 * Changed: requires YOOtheme Pro 5.0.60 or newer.
 * Fixed: two modals could show on top of each other when site code opened a popup from `popups:beforeopen`, or closed and reopened one at the same moment.
 
-The full history is in CHANGELOG.md: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/blob/main/CHANGELOG.md
+The full history is in CHANGELOG.md: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 
