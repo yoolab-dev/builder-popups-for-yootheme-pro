@@ -170,6 +170,10 @@ translations checked by hand: WordPress `wp-content/languages/popups/it_IT.json`
 HTML, and the bundled text returned once the file was removed. The wp-cli container of the Horizon
 stack was run as a one-shot `docker run --volumes-from horizon-demo-web-1` (its compose folder in
 `/tmp` was gone). Picker suite not rerun: no builder field changed.
+Result 2026-12-24 (0.9.1-dev, YOOtheme Pro 5.0.60, WordPress 7.2, Joomla 6.2.2): WordPress 168/168,
+Joomla 171/171 with three new checks: a `popups:beforeopen` listener that opens another modal never
+stacks two, the popup that waited is announced once, and `close()` + `open()` in the same tick keep
+one modal at a time.
 
 ## Consent banners from other plugins (WordPress, manual, 2026-12-13)
 

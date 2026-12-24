@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-24
+
+### Changed
+
+- **YOOtheme Pro 5.0.60 or newer** is now the declared minimum: older versions have a critical
+  security hole of their own (CVE-2026-154967). The plugin does not block them, but it is no longer
+  tested on them.
+
+### Fixed
+
+- A `popups:beforeopen` listener that opened another modal popup without `preventDefault()` left two
+  modals on top of each other. The first one now waits until the other closes.
+- Closing and reopening the same popup at the same moment from code (`close()` then `open()`) made
+  the plugin lose track of it, so another modal could open on top.
+- README: `BuilderPopups.open()` also returns `true` when a `popups:beforeopen` listener stops the
+  opening. SECURITY.md: storage and analytics follow any supported consent tool, not only YOOtheme's.
+- Links point to the project's new address, `yoolab-dev` (the old ones redirect).
+
 ## [0.9.0] - 2026-12-13
 
 ### Added
@@ -370,14 +388,15 @@ First release, for WordPress and Joomla.
 
 Tested with YOOtheme Pro 5.0.56 on WordPress 7.1 and Joomla 6.2, PHP 8.4.
 
-[0.9.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.9.0
-[0.8.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.8.0
-[0.7.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.7.0
-[0.6.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.6.0
-[0.5.1]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.5.1
-[0.5.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.5.0
-[0.4.1]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.4.1
-[0.4.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.4.0
-[0.3.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.3.0
-[0.2.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.2.0
-[0.1.0]: https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases/tag/v0.1.0
+[0.9.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.9.1
+[0.9.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.9.0
+[0.8.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.8.0
+[0.7.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.7.0
+[0.6.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.6.0
+[0.5.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.5.1
+[0.5.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.5.0
+[0.4.1]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.4.1
+[0.4.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.4.0
+[0.3.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.3.0
+[0.2.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.2.0
+[0.1.0]: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases/tag/v0.1.0

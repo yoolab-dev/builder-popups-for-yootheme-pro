@@ -3,7 +3,7 @@
 Popups whose content is a **YOOtheme Pro builder layout**, shown in a native `<dialog>` with
 triggers, frequency caps and accessible defaults. Open source (MIT).
 
-- **Status:** 0.8.0 ([changelog](CHANGELOG.md)). WordPress 6.4+ and Joomla 5/6, YOOtheme Pro 5.0, PHP 8.3+.
+- **Status:** 0.9.1 ([changelog](CHANGELOG.md)). WordPress 6.4+ and Joomla 5/6, YOOtheme Pro 5.0.60+, PHP 8.3+.
 - **Licence:** MIT (GPL-compatible, so it can be combined with WordPress and Joomla). YOOtheme Pro is not included; see `NOTICE`.
 - **Feasibility spike:** [`spike/README.md`](spike/README.md)
 
@@ -26,7 +26,7 @@ triggers, frequency caps and accessible defaults. Open source (MIT).
 | **Audience** (M5): everyone / only visitors not logged in / only logged-in users, optionally limited to **roles** picked from a list (WordPress roles, Joomla user groups), decided on the server (page caches never serve logged-in users) | Caches configured to serve cached pages to logged-in users (e.g. WP Rocket "user cache") would bypass the audience rule |
 | **Country** (M5), verified live on Cloudflare 2026-12-11 (real `/cdn-cgi/trace` → `loc=BR`, BR popup opened, PT-only stayed closed): show / hide lists, read in the browser from Cloudflare's `/cdn-cgi/trace` or a `<meta name="popups-country">` injected at the edge; unknown country → show-list popups stay closed | |
 | M5 fields checked in the real builder UI (Rules: Visitors, Roles, countries; Advanced: Analytics), 2026-12-11 | |
-| **Analytics** (M5, opt-in per popup): open / close / convert forwarded to the site's own GTM / gtag, Matomo, Plausible or Umami; with YOOtheme's consent banner only after "statistics" is accepted | |
+| **Analytics** (M5, opt-in per popup): open / close / convert forwarded to the site's own GTM / gtag, Matomo, Plausible or Umami; with a [consent banner](#consent-banners) only after "statistics" is accepted | |
 | Content inert in `<template>`; assets only where a popup renders, versioned by content hash | |
 | One modal at a time (queue); **priority** (0.2): the highest opens first, and "skip if another modal popup already opened" limits a page to one; popup-in-popup removed on the site, warned in the customizer | |
 | Customizer: inline card per popup + **Preview** button that opens the real dialog | |
@@ -93,9 +93,15 @@ tests/e2e/run.sh             # needs the sandbox, see tests/e2e/README.md
 ## Install
 
 Download `popups-wordpress-<version>.zip` or `popups-joomla-<version>.zip` from the
-[releases](https://github.com/lvl99pro/builder-popups-for-yootheme-pro/releases), then install it
+[releases](https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases), then install it
 (WordPress: Plugins → Add New → Upload; Joomla: System → Install → Extensions) and enable it.
 YOOtheme Pro must be the active theme / template; without it the plugin stays inert.
+
+Requires **YOOtheme Pro 5.0.60 or newer**, PHP 8.3 or newer, and WordPress 6.4 or Joomla 5 or newer.
+YOOtheme Pro 5.0.59 and older have a critical security hole of their own (CVE-2026-154967: anyone
+can run code on the server), so update it first. The plugin does not block older versions, but it is
+no longer tested on them.
+
 To build from source instead: `bin/build.sh all <version>` writes both zips to `dist/`.
 
 ## Markup contract (for themes and integrations)
@@ -124,7 +130,7 @@ To build from source instead: `bin/build.sh all <version>` writes both zips to `
 be written as `thanks`, `#thanks` or `popups-thanks`.
 
 ```js
-BuilderPopups.open('thanks');   // true when it opens or waits its turn; false: unknown, hidden, or outside its dates/days
+BuilderPopups.open('thanks');   // true when accepted: it opens, waits its turn, or a popups:beforeopen listener stops it; false: unknown, hidden, or outside its dates/days
 BuilderPopups.close('thanks');  // true when it was open; close() closes every open popup
 BuilderPopups.isOpen('thanks'); // boolean
 BuilderPopups.keys();           // keys of the popups on this page
@@ -145,7 +151,7 @@ All on `document`, with `detail.key` (and `detail.test` in an A/B test).
 | Event | `detail` | |
 |---|---|---|
 | `popups:ready` | `keys` | the API is ready |
-| `popups:beforeopen` | `trigger` | cancelable: `event.preventDefault()` stops this opening (the next popup in the queue gets its turn) |
+| `popups:beforeopen` | `trigger` | cancelable: `event.preventDefault()` stops this opening (the next popup in the queue gets its turn). A listener may open another popup instead; without `preventDefault()` this one waits until that one closes |
 | `popups:open` | `trigger` | `load`, `delay`, `scroll`, `exit`, `visible`, `idle`, `hover`, `event`, `external`, `click`, `link`, `chain`, `api` |
 | `popups:close` | `reason`, `trigger`, `converted` | `reason`: `button`, `escape`, `backdrop`, `auto` (closed by itself), `continue` (external link followed), `api`, `swap` (a link inside opened another popup), `other` |
 | `popups:convert` | | a `[data-popups-convert]` element was clicked |

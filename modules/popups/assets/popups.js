@@ -495,6 +495,7 @@ function start() {
     dialog.addEventListener('cancel', () => closeReasons.set(dialog, 'escape'));
 
     dialog.addEventListener('close', () => {
+      popup.shown = false;
       popup.leaving = null; // closed without "Continue": the visitor stays
       popup.stopTimer?.();
       pauseMedia(dialog);
@@ -516,7 +517,7 @@ function start() {
         current = null;
         const waiting = handover ?? next ?? queue.shift();
         handover = null;
-        if (waiting) open(waiting.popup, waiting.trigger, waiting.opener ?? null, true);
+        if (waiting) open(waiting.popup, waiting.trigger, waiting.opener ?? null, true, waiting.announced);
       } else if (next) {
         open(next.popup, next.trigger);
       }
@@ -532,7 +533,15 @@ function start() {
     for (const { popup, trigger } of requests) open(popup, trigger, null, true);
   };
 
-  const open = (popup, trigger, opener = null, now = false) => {
+  // `announced`: popups:beforeopen already ran for this request (it then had to wait its turn).
+  const open = (popup, trigger, opener = null, now = false, announced = false) => {
+    // Reopened right after closing: the browser sends "close" a moment later, and that listener
+    // would then clear the state of the new opening (two modals at once). Let it run first. An
+    // external link does not wait: the caller follows it when the popup is not open.
+    if (popup.shown && !popup.dialog.open) {
+      if (trigger !== 'external') popup.dialog.addEventListener('close', () => open(popup, trigger, opener, now, announced), { once: true });
+      return;
+    }
     const safeMode = mobileSafe(popup.cfg, { width: window.innerWidth, trigger });
     const modal = isModal(popup.cfg) && !safeMode;
     const automatic = !isManual(trigger);
@@ -571,11 +580,18 @@ function start() {
     // Site code may veto this opening (popups:beforeopen + preventDefault). The next queued modal
     // then gets its turn, as if this one had opened and closed.
     const detail = { key: popup.cfg.key, ...(popup.cfg.test && { test: popup.cfg.test }), trigger };
-    if (!popup.dialog?.open && !document.dispatchEvent(new CustomEvent('popups:beforeopen', { detail, cancelable: true }))) {
+    if (!announced && !popup.dialog?.open && !document.dispatchEvent(new CustomEvent('popups:beforeopen', { detail, cancelable: true }))) {
       if (modal && !current) {
         const waiting = queue.shift();
-        if (waiting) open(waiting.popup, waiting.trigger, waiting.opener ?? null, true);
+        if (waiting) open(waiting.popup, waiting.trigger, waiting.opener ?? null, true, waiting.announced);
       }
+      return;
+    }
+    // A popups:beforeopen listener opened another modal itself: this one waits for it to close
+    // (never two at once) and is not announced again, or the two would take turns forever. An
+    // external link does not wait: the caller follows it, as whenever its popup cannot show.
+    if (modal && current && current !== popup) {
+      if (trigger !== 'external') enqueue(queue, { popup, trigger, opener, announced: true });
       return;
     }
     const dialog = mount(popup);
@@ -589,6 +605,7 @@ function start() {
     }
 
     popup.opener = opener ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    popup.shown = true; // until its "close" event ran
     popup.shownModal = modal; // safe mode shows a modal popup as a bar
     if (modal) {
       current = popup;
@@ -631,7 +648,7 @@ function start() {
         const popup = { cfg, template, dialog: null, opener: null };
         popups.push(popup);
         byKey.set(cfg.key, popup);
-      } else if (known.template !== template && !known.template.isConnected && !known.dialog?.open) {
+      } else if (known.template !== template && !known.template.isConnected && !known.shown) {
         known.cfg = cfg;
         known.template = template;
         known.dialog?.remove();

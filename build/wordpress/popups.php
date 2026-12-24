@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Builder Popups for YOOtheme Pro
- * Plugin URI: https://github.com/lvl99pro/builder-popups-for-yootheme-pro
+ * Plugin URI: https://github.com/yoolab-dev/builder-popups-for-yootheme-pro
  * Description: Popups whose content is a YOOtheme Pro builder layout, shown in a native dialog with triggers and frequency caps.
  * Version: {{VERSION}}
  * Author: Lucas C.S.

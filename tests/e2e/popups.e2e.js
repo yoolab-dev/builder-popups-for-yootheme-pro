@@ -184,6 +184,45 @@ async (page) => {
     && vetoed.seen?.key === 'popups-api-a' && vetoed.seen?.trigger === 'api', JSON.stringify(vetoed));
   check('beforeopen: the next opening is not vetoed', (await api(() => window.BuilderPopups.open('api-a'))) === true && (await waitOpen('API A', 2000)));
   await api(() => window.BuilderPopups.close());
+  // 0.9.1: closed and reopened in the same tick (the browser's close event comes later).
+  const reopened = await page.evaluate(async () => {
+    const log = [];
+    const note = (e) => log.push(`${e.type.slice(7)} ${e.detail.key.slice(7)}`);
+    for (const name of ['popups:open', 'popups:close']) document.addEventListener(name, note);
+    window.BuilderPopups.open('api-a');
+    window.BuilderPopups.close('api-a');
+    window.BuilderPopups.open('api-a');
+    window.BuilderPopups.open('api-b'); // must wait its turn
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    for (const name of ['popups:open', 'popups:close']) document.removeEventListener(name, note);
+    return log.join(', ');
+  });
+  const afterReopen = await openDialogs();
+  check('api: close() and open() in the same tick keep one modal at a time', afterReopen.length === 1, `${reopened} → ${afterReopen.join(', ')}`);
+  await api(() => window.BuilderPopups.close());
+  await page.waitForTimeout(200);
+  await api(() => window.BuilderPopups.close());
+  await page.waitForTimeout(100);
+  // 0.9.1: a listener that opens another modal without a veto: one at a time, then the first one.
+  await api(() => {
+    window.popupsE2eAnnounced = 0;
+    window.popupsE2eFirst = (e) => {
+      if (e.detail.key !== 'popups-api-a') return;
+      window.popupsE2eAnnounced++;
+      window.BuilderPopups.open('api-b');
+    };
+    document.addEventListener('popups:beforeopen', window.popupsE2eFirst);
+    window.BuilderPopups.open('api-a');
+  });
+  await waitOpen('API B', 2000);
+  const firstOnly = await openDialogs();
+  check('beforeopen: a listener opening another modal never stacks two', firstOnly.length === 1 && firstOnly[0] === 'API B', firstOnly.join(', '));
+  await api(() => window.BuilderPopups.close('api-b'));
+  await waitOpen('API A', 2000);
+  const thenFirst = await openDialogs();
+  const announced = await api(() => window.popupsE2eAnnounced);
+  check('beforeopen: the first popup opens when the other closes, announced once', thenFirst.length === 1 && thenFirst[0] === 'API A' && announced === 1, `${thenFirst.join(', ')}; announced ${announced}`);
+  await api(() => { document.removeEventListener('popups:beforeopen', window.popupsE2eFirst); window.BuilderPopups.close(); });
   check('api: isCapped is false for click popups and unknown keys', await api(() =>
     window.BuilderPopups.isCapped('api-a') === false && window.BuilderPopups.isCapped('nope') === false));
   check('api: resetCap rejects an empty key', await api(() => window.BuilderPopups.resetCap('') === false && window.BuilderPopups.resetCap(null) === false));
