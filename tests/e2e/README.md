@@ -179,6 +179,7 @@ Joomla 171/171, picker 54/54 and 38/38 (2 skipped). WordPress: both copies activ
 deactivated and deleted (WP-CLI and `delete_plugins()`): the Site-wide popups page stays; uninstall
 trashes it and leaves no option. Joomla: updated in place, `vendor/` gone, a newer version in a local
 copy of the feed is offered. Plugin Check 2.2.0: nothing found. JED Checker 3.3.0: no error.
+Result 2026-12-24 (0.10.1, Joomla extension name only, installed over the released 0.10.0): Joomla 171/171.
 
 ## Consent banners from other plugins (WordPress, manual, 2026-12-13)
 
