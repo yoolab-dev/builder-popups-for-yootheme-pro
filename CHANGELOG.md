@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-24
+
+### Changed
+
+- Joomla: the extension is now listed as **System - Yoolab Builder Popups for YOOtheme Pro**, the same
+  name as on WordPress. It updates in place. No change for WordPress.
+
 ## [0.10.0] - 2026-12-24
 
 ### Changed
@@ -418,6 +425,7 @@ First release, for WordPress and Joomla.
 
 Tested with YOOtheme Pro 5.0.56 on WordPress 7.1 and Joomla 6.2, PHP 8.4.
 
+[0.10.1]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.10.1
 [0.10.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.10.0
 [0.9.1]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.9.1
 [0.9.0]: https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/tag/v0.9.0

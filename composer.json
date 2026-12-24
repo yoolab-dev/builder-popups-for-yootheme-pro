@@ -1,6 +1,6 @@
 {
     "name": "builder-popups/popups",
-    "description": "Builder Popups for YOOtheme Pro: popups whose content is a builder layout, shown in a native <dialog> with triggers, frequency caps and browser-side rules.",
+    "description": "Yoolab Builder Popups for YOOtheme Pro: popups whose content is a builder layout, shown in a native <dialog> with triggers, frequency caps and browser-side rules.",
     "type": "project",
     "license": "MIT",
     "require": {

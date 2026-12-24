@@ -116,7 +116,7 @@ update_xml() {
 <?xml version="1.0" encoding="utf-8"?>
 <updates>
     <update>
-        <name>System - Builder Popups for YOOtheme Pro</name>
+        <name>System - Yoolab Builder Popups for YOOtheme Pro</name>
         <description>Yoolab Builder Popups for YOOtheme Pro $version</description>
         <element>popups</element>
         <type>plugin</type>

@@ -72,6 +72,9 @@ Delete the older copy only while the new one is active. Otherwise the Site-wide 
 
 == Changelog ==
 
+= 0.10.1 =
+* Changed: Joomla package only (extension name). No change for WordPress.
+
 = 0.10.0 =
 * Changed: the plugin is now called Yoolab Builder Popups for YOOtheme Pro, with folder and text domain `yoolab-builder-popups-for-yootheme-pro`. Copies installed from GitHub are detected and their popups kept.
 * Added: a notice on the Plugins and Themes screens when YOOtheme Pro is not the active theme.
