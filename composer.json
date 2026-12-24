@@ -13,14 +13,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Popups\\": "modules/popups/src/",
-            "Popups\\WordPress\\": "modules/popups-wordpress/src/",
-            "Popups\\Joomla\\": "modules/popups-joomla/src/"
+            "YoolabPopups\\": "modules/popups/src/",
+            "YoolabPopups\\WordPress\\": "modules/popups-wordpress/src/",
+            "YoolabPopups\\Joomla\\": "modules/popups-joomla/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Popups\\Tests\\": "tests/"
+            "YoolabPopups\\Tests\\": "tests/"
         }
     },
     "scripts": {

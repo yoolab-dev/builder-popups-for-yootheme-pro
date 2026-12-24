@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\UniqueKeys;
+use YoolabPopups\UniqueKeys;
 
 beforeEach(fn() => UniqueKeys::reset());
 

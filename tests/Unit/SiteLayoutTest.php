@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Popups\Nesting;
-use Popups\SiteLayout;
+use YoolabPopups\Nesting;
+use YoolabPopups\SiteLayout;
 
 it('extracts builder JSON from stored content', function () {
     expect(SiteLayout::jsonFromContent('<!-- {"type":"layout","children":[]} -->'))->toBe('{"type":"layout","children":[]}')

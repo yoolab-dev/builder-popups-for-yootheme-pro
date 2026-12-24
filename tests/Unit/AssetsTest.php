@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\Assets;
+use YoolabPopups\Assets;
 
 it('versions assets by content and survives a missing file', function () {
     $file = tempnam(sys_get_temp_dir(), 'popups');

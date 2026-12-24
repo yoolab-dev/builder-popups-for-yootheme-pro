@@ -1,10 +1,10 @@
-# Builder Popups for YOOtheme Pro
+# Yoolab Builder Popups for YOOtheme Pro
 
 Popups whose content is a **YOOtheme Pro builder layout**, shown in a native `<dialog>` with
 triggers, frequency caps and accessible defaults. Open source (MIT).
 
 - **Status:** 0.9.1 ([changelog](CHANGELOG.md)). WordPress 6.4+ and Joomla 5/6, YOOtheme Pro 5.0.60+, PHP 8.3+.
-- **Licence:** MIT (GPL-compatible, so it can be combined with WordPress and Joomla). YOOtheme Pro is not included; see `NOTICE`.
+- **Licence:** MIT; the Joomla package is distributed under GPL-2.0-or-later (required by the Joomla Extensions Directory). YOOtheme Pro is not included; see `NOTICE`.
 - **Feasibility spike:** [`spike/README.md`](spike/README.md)
 
 ## Status — 0.9: WordPress and Joomla (inline element, site-wide popups, triggers, layouts, rules picked from lists, weekly schedule, chained popups, analytics, A/B tests, developer API and events, consent banners, external link warning, five languages plus site translations)
@@ -73,6 +73,7 @@ modules/popups/              CMS-neutral module: settings, rules, element, runti
 modules/popups-wordpress/    WordPress only: Site-wide popups page, admin screen, footer render
 modules/popups-joomla/       Joomla only: Site-wide popups article, com_ajax admin page, render before </body>
 build/{wordpress,joomla}/    plugin entry files (from the YOOtheme Starter Plugin, MIT — see NOTICE)
+build/shared/                autoloader, copied into both packages
 stubs/                       YOOtheme, WordPress and Joomla signatures for PHPStan only
 tests/Unit/                  Pest (pure PHP)       tests/js/   Node test runner (runtime helpers)
 tests/e2e/                   browser checks against the local sandbox (see tests/e2e/README.md)
@@ -86,16 +87,22 @@ Requires PHP ≥ 8.3, Composer and Node ≥ 22.
 ```bash
 composer install
 composer check               # pint --test, phpstan (level 8), pest, node --test
-bin/build.sh all 0.1.0       # dist/popups-{wordpress,joomla}-0.1.0.zip
+bin/build.sh all 0.1.0       # dist/yoolab-builder-popups-for-yootheme-pro-{wordpress,joomla}-0.1.0.zip
 tests/e2e/run.sh             # needs the sandbox, see tests/e2e/README.md
 ```
 
 ## Install
 
-Download `popups-wordpress-<version>.zip` or `popups-joomla-<version>.zip` from the
+Download `yoolab-builder-popups-for-yootheme-pro-wordpress-<version>.zip` or the `-joomla-` one from the
 [releases](https://github.com/yoolab-dev/builder-popups-for-yootheme-pro/releases), then install it
 (WordPress: Plugins → Add New → Upload; Joomla: System → Install → Extensions) and enable it.
 YOOtheme Pro must be the active theme / template; without it the plugin stays inert.
+
+**WordPress, coming from 0.9.1 or older:** the plugin folder changed from `popups` to
+`yoolab-builder-popups-for-yootheme-pro`, so WordPress lists both. Activate the new copy first, then
+deactivate the older one and delete it: your popups are kept. If you delete the older one while the new
+one is inactive, the Site-wide popups page goes to the trash; restore it from there. Joomla updates in
+place, and shows later versions in System → Update → Extensions.
 
 Requires **YOOtheme Pro 5.0.60 or newer**, PHP 8.3 or newer, and WordPress 6.4 or Joomla 5 or newer.
 YOOtheme Pro 5.0.59 and older have a critical security hole of their own (CVE-2026-154967: anyone

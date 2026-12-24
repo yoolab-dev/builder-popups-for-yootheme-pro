@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Inserts markup right before the last `</body>` of a rendered page (Joomla has no footer hook

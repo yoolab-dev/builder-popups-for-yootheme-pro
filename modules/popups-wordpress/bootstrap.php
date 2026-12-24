@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
 use YOOtheme\Builder;
 use YOOtheme\Config;
@@ -14,11 +14,11 @@ if (!function_exists('add_action')) {
 
 // Developers: add_filter('builder_popups_show', fn(bool $show, array $popup): bool => …, 10, 2).
 // $popup = ['key' => 'popups-…', 'name' => …, 'layout' => …, 'trigger' => …].
-\Popups\Gate::use(static fn(bool $show, array $popup): bool => (bool) apply_filters('builder_popups_show', $show, $popup));
+\YoolabPopups\Gate::use(static fn(bool $show, array $popup): bool => (bool) apply_filters('builder_popups_show', $show, $popup));
 
 // Site translations that survive updates: wp-content/languages/popups/<locale>.json.
 if (\defined('WP_LANG_DIR')) {
-    \Popups\I18n::addDirectory(\constant('WP_LANG_DIR') . '/popups');
+    \YoolabPopups\I18n::addDirectory(\constant('WP_LANG_DIR') . '/popups');
 }
 
 return [
@@ -41,7 +41,7 @@ return [
 
     'services' => [
         SitePage::class => fn(): SitePage => new SitePage(),
-        \Popups\SiteContent::class => fn(SitePage $page): \Popups\SiteContent => new WordPressSiteContent($page),
+        \YoolabPopups\SiteContent::class => fn(SitePage $page): \YoolabPopups\SiteContent => new WordPressSiteContent($page),
         AdminPage::class => fn(SitePage $page): AdminPage => new AdminPage($page),
         RenderSitePopups::class => fn(SitePage $page, Builder $builder, Config $config): RenderSitePopups => new RenderSitePopups($page, $builder, $config),
     ],

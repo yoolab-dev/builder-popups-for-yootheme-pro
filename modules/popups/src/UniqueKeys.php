@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Gives each popup rendered in one request its own key. The runtime finds popups by key, so two

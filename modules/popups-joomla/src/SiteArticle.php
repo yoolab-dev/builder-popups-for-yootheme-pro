@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Popups\Joomla;
+namespace YoolabPopups\Joomla;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Table\Content;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
-use Popups\SiteLayout;
+use YoolabPopups\SiteLayout;
 
 /**
  * The unpublished "Site-wide popups" article. It is edited with the YOOtheme builder like any

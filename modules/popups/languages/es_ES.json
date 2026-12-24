@@ -156,7 +156,7 @@
     "Schedule: from %start% until %end% (%timezone%)": "Programación: desde %start% hasta %end% (%timezone%)",
     "Schedule: from %start% (%timezone%)": "Programación: desde %start% (%timezone%)",
     "Schedule: until %end% (%timezone%)": "Programación: hasta %end% (%timezone%)",
-    "Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element (group <strong>Yoolab</strong>) to any page, or set up popups for the whole site:": "Builder Popups está activo. En el constructor de YOOtheme Pro, añade un elemento <strong>Popup</strong> (grupo <strong>Yoolab</strong>) a cualquier página, o configura ventanas emergentes para todo el sitio:",
+    "Yoolab Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element (group <strong>Yoolab</strong>) to any page, or set up popups for the whole site:": "Yoolab Builder Popups está activo. En el constructor de YOOtheme Pro, añade un elemento <strong>Popup</strong> (grupo <strong>Yoolab</strong>) a cualquier página, o configura ventanas emergentes para todo el sitio:",
     "Opens when the mouse pointer rests for a moment on an element matching the selector below. Never on touch screens. Frequency applies.": "Se abre cuando el puntero del ratón se detiene un momento sobre un elemento que coincide con el selector de abajo. Nunca en pantallas táctiles. Se aplica la frecuencia.",
     "Close by itself after (seconds)": "Cerrar sola después de (segundos)",
     "0 = never. The countdown pauses while the pointer is over the popup and stops once the visitor clicks or types inside it.": "0 = nunca. La cuenta atrás se pausa mientras el puntero está sobre la ventana y se detiene en cuanto el visitante hace clic o escribe dentro de ella.",

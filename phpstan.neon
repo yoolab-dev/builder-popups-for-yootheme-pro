@@ -10,6 +10,7 @@ parameters:
         - build/wordpress/uninstall.php
         - build/joomla/script.php
         - build/joomla/popups.php
+        - build/shared/autoload.php
     stubFiles:
         - stubs/yootheme.stub
         - stubs/wordpress.stub

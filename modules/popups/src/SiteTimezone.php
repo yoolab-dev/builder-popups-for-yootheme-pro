@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * The site's timezone, used to read the builder's Start/End dates as the editor meant them.

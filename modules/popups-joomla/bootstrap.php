@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups\Joomla;
+namespace YoolabPopups\Joomla;
 
 use YOOtheme\Builder;
 use YOOtheme\Config;
@@ -14,7 +14,7 @@ if (!class_exists(\Joomla\CMS\Factory::class)) {
 
 // Developers: a plugin listening to onBuilderPopupsShow gets the arguments "show" (bool) and
 // "popup" (['key', 'name', 'layout', 'trigger']); $event->setArgument('show', false) hides it.
-\Popups\Gate::use(static function (bool $show, array $popup): bool {
+\YoolabPopups\Gate::use(static function (bool $show, array $popup): bool {
     $event = new \Joomla\Event\Event('onBuilderPopupsShow', ['show' => $show, 'popup' => $popup]);
     \Joomla\CMS\Factory::getApplication()->getDispatcher()->dispatch('onBuilderPopupsShow', $event);
 
@@ -23,7 +23,7 @@ if (!class_exists(\Joomla\CMS\Factory::class)) {
 
 // Site translations that survive updates: media/popups/languages/<locale>.json.
 if (\defined('JPATH_ROOT')) {
-    \Popups\I18n::addDirectory(\constant('JPATH_ROOT') . '/media/popups/languages');
+    \YoolabPopups\I18n::addDirectory(\constant('JPATH_ROOT') . '/media/popups/languages');
 }
 
 return [
@@ -45,7 +45,7 @@ return [
 
     'services' => [
         SiteArticle::class => fn(): SiteArticle => new SiteArticle(),
-        \Popups\SiteContent::class => fn(SiteArticle $article): \Popups\SiteContent => new JoomlaSiteContent($article),
+        \YoolabPopups\SiteContent::class => fn(SiteArticle $article): \YoolabPopups\SiteContent => new JoomlaSiteContent($article),
         AdminPage::class => fn(SiteArticle $article): AdminPage => new AdminPage($article),
         RenderSitePopups::class => fn(SiteArticle $article, Builder $builder, Config $config): RenderSitePopups => new RenderSitePopups($article, $builder, $config),
     ],

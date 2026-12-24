@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Popups\Joomla;
+namespace YoolabPopups\Joomla;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
-use Popups\OptionSearch;
+use YoolabPopups\OptionSearch;
 use YOOtheme\Http\Request;
 use YOOtheme\Http\Response;
 

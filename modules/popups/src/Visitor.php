@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Is the current visitor logged in? Used by the Audience rule on the server. Cache-safe because

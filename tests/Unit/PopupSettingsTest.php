@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Popups\Json;
-use Popups\Nesting;
-use Popups\PopupSettings;
+use YoolabPopups\Json;
+use YoolabPopups\Nesting;
+use YoolabPopups\PopupSettings;
 
 it('applies safe defaults to empty props', function () {
     $s = PopupSettings::fromProps([]);
@@ -218,8 +218,8 @@ it('passes priority and skip-if-shown to the browser, clamped and without changi
 });
 
 it('applies content type, category/tag and language rules on the server', function () {
-    $post = new Popups\Page('post', ['news', 'black-friday'], 'pt_br');
-    $at = static fn(array $props, ?Popups\Page $page): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page);
+    $post = new YoolabPopups\Page('post', ['news', 'black-friday'], 'pt_br');
+    $at = static fn(array $props, ?YoolabPopups\Page $page): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page);
 
     expect($at(['types_show' => 'Post, product'], $post))->toBeTrue()
         ->and($at(['types_show' => 'page'], $post))->toBeFalse()
@@ -231,9 +231,9 @@ it('applies content type, category/tag and language rules on the server', functi
         ->and($at(['languages' => 'pt-BR'], $post))->toBeTrue()
         ->and($at(['languages' => 'pt_PT, en'], $post))->toBeFalse()
         // Unknown context: a "show" list fails, a "hide" list passes.
-        ->and($at(['types_show' => 'post'], new Popups\Page()))->toBeFalse()
-        ->and($at(['types_hide' => 'post', 'terms_hide' => 'news'], new Popups\Page()))->toBeTrue()
-        ->and($at(['languages' => 'en'], new Popups\Page()))->toBeFalse()
+        ->and($at(['types_show' => 'post'], new YoolabPopups\Page()))->toBeFalse()
+        ->and($at(['types_hide' => 'post', 'terms_hide' => 'news'], new YoolabPopups\Page()))->toBeTrue()
+        ->and($at(['languages' => 'en'], new YoolabPopups\Page()))->toBeFalse()
         // No page passed: the content rules are ignored.
         ->and($at(['types_show' => 'page'], null))->toBeTrue();
 });
@@ -283,9 +283,9 @@ it('defaults the 0.3 settings to off, and keeps Google-safe mode for modal layou
 
 it('tells a category from a tag with the same slug through the picked `taxonomy:slug` values', function () {
     // What Page gives a post in the category "news" (WordPress), and a Joomla article in category 12 tagged 7.
-    $wp = new Popups\Page('post', ['news', 'category:news'], 'en');
-    $joomla = new Popups\Page('article', ['12', 'news', 'category:12', '7', 'summer', 'tag:7'], 'en');
-    $at = static fn(array $props, Popups\Page $page): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page);
+    $wp = new YoolabPopups\Page('post', ['news', 'category:news'], 'en');
+    $joomla = new YoolabPopups\Page('article', ['12', 'news', 'category:12', '7', 'summer', 'tag:7'], 'en');
+    $at = static fn(array $props, YoolabPopups\Page $page): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page);
 
     expect($at(['terms_show_list' => ['category:news']], $wp))->toBeTrue()
         ->and($at(['terms_show_list' => ['post_tag:news']], $wp))->toBeFalse()
@@ -299,8 +299,8 @@ it('tells a category from a tag with the same slug through the picked `taxonomy:
 });
 
 it('reads the 0.5 pick lists together with text typed in older versions', function () {
-    $post = new Popups\Page('post', ['news'], 'pt_br', 12);
-    $at = static fn(array $props, ?Popups\Page $page = null): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page ?? $post);
+    $post = new YoolabPopups\Page('post', ['news'], 'pt_br', 12);
+    $at = static fn(array $props, ?YoolabPopups\Page $page = null): bool => PopupSettings::fromProps($props)->renderableAt('/x', 0, page: $page ?? $post);
 
     expect($at(['types_show_list' => ['page', 'post']]))->toBeTrue()
         ->and($at(['types_show_list' => ['page']]))->toBeFalse()
@@ -321,7 +321,7 @@ it('reads the 0.5 pick lists together with text typed in older versions', functi
 });
 
 it('shows on the pages picked or on matching URLs, and lets either hide list win', function () {
-    $at = static fn(array $props, string $path, ?int $id): bool => PopupSettings::fromProps($props)->renderableAt($path, 0, page: new Popups\Page('page', [], null, $id));
+    $at = static fn(array $props, string $path, ?int $id): bool => PopupSettings::fromProps($props)->renderableAt($path, 0, page: new YoolabPopups\Page('page', [], null, $id));
 
     expect($at(['pages_show' => ['12', '15']], '/about/', 12))->toBeTrue()
         ->and($at(['pages_show' => ['12']], '/contact/', 13))->toBeFalse()

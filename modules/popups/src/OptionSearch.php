@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Answers the Popup element's pick lists (field type `popups-picker`, route popups/options):

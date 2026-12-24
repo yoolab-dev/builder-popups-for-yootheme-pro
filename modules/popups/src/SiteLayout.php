@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Reads the "Site-wide popups" layout: a normal builder layout whose Popup elements are rendered

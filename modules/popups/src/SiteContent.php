@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * The stored content of the "Site-wide popups" page/article, for the customizer's popup cards.

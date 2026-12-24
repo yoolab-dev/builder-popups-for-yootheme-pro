@@ -156,7 +156,7 @@
     "Schedule: from %start% until %end% (%timezone%)": "Agendamento: de %start% até %end% (%timezone%)",
     "Schedule: from %start% (%timezone%)": "Agendamento: a partir de %start% (%timezone%)",
     "Schedule: until %end% (%timezone%)": "Agendamento: até %end% (%timezone%)",
-    "Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element (group <strong>Yoolab</strong>) to any page, or set up popups for the whole site:": "O Builder Popups está ativo. No builder do YOOtheme Pro, adicione um elemento <strong>Popup</strong> (grupo <strong>Yoolab</strong>) a qualquer página, ou configure pop-ups para o site inteiro:",
+    "Yoolab Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element (group <strong>Yoolab</strong>) to any page, or set up popups for the whole site:": "O Yoolab Builder Popups está ativo. No builder do YOOtheme Pro, adicione um elemento <strong>Popup</strong> (grupo <strong>Yoolab</strong>) a qualquer página, ou configure pop-ups para o site inteiro:",
     "Opens when the mouse pointer rests for a moment on an element matching the selector below. Never on touch screens. Frequency applies.": "Abre quando o ponteiro do mouse para por um instante sobre um elemento que corresponde ao seletor abaixo. Nunca em telas de toque. A frequência vale.",
     "Close by itself after (seconds)": "Fechar sozinho após (segundos)",
     "0 = never. The countdown pauses while the pointer is over the popup and stops once the visitor clicks or types inside it.": "0 = nunca. A contagem pausa enquanto o ponteiro está sobre o pop-up e para de vez quando o visitante clica ou digita dentro dele.",

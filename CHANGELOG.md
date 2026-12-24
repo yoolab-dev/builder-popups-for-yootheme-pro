@@ -4,6 +4,27 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin is now called **Yoolab Builder Popups for YOOtheme Pro** (WordPress.org asks for a
+  distinctive first word). WordPress: folder and text domain `yoolab-builder-popups-for-yootheme-pro`,
+  so an earlier copy (folder `popups`) shows as a second plugin: activate the new one, then deactivate
+  and delete the older one. The new copy waits and says so while both are active, and your popups are
+  kept. Joomla updates in place.
+- The Joomla package is distributed under the GPL (version 2 or later), as the Joomla Extensions
+  Directory requires. The source code and the WordPress package stay MIT.
+- Release files are named `yoolab-builder-popups-for-yootheme-pro-<cms>-<version>.zip`.
+- PHP classes moved from the namespace `Popups` to `YoolabPopups`. Not a public API: the hooks, the
+  events and `window.BuilderPopups` are unchanged.
+
+### Added
+
+- Joomla: new versions show in System → Update → Extensions.
+- WordPress: `readme.txt` for the plugin directory, and a notice on the Plugins and Themes screens when
+  YOOtheme Pro is not the active theme.
+- Every PHP file in the packages refuses direct access. The packages have their own small autoloader
+  instead of Composer's.
+
 ### Fixed
 
 - The help text of the Analytics field named only YOOtheme's consent banner; any supported one

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Popups\Joomla;
+namespace YoolabPopups\Joomla;
 
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
-use Popups\SiteContent;
+use YoolabPopups\SiteContent;
 
 final class JoomlaSiteContent implements SiteContent
 {

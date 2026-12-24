@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * "Show on" / "Hide on" URL rules, evaluated on the server before a popup is rendered.
@@ -69,6 +69,7 @@ final class UrlRules
     /** Path of the current request, from a raw REQUEST_URI. */
     public static function pathFromRequestUri(string $uri): string
     {
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- shared with Joomla, where wp_parse_url() does not exist
         $path = parse_url($uri, PHP_URL_PATH);
 
         return is_string($path) && $path !== '' ? rawurldecode($path) : '/';
@@ -87,6 +88,7 @@ final class UrlRules
             }
 
             if (preg_match('#^[a-z][a-z0-9+.-]*://#i', $line)) {
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- shared with Joomla, where wp_parse_url() does not exist
                 $line = (string) (parse_url($line, PHP_URL_PATH) ?? '/');
             }
 

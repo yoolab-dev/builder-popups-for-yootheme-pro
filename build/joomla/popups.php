@@ -4,7 +4,7 @@ defined('_JEXEC') || exit();
 
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\SubscriberInterface;
-use Popups\Joomla\AdminPage;
+use YoolabPopups\Joomla\AdminPage;
 use YOOtheme\Application;
 
 // Based on the YOOtheme Starter Plugin entry file (MIT, see NOTICE).
@@ -38,7 +38,7 @@ class PlgSystemPopups extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        require __DIR__ . '/vendor/autoload.php';
+        require __DIR__ . '/autoload.php';
 
         Application::getInstance()->load(__DIR__ . '/modules/*/bootstrap.php');
     }
