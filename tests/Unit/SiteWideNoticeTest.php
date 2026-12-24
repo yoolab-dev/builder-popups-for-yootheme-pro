@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\SiteWideNotice;
+use YoolabPopups\SiteWideNotice;
 
 $site = static fn(array ...$popups): string => '<!-- ' . json_encode([
     'type' => 'layout',

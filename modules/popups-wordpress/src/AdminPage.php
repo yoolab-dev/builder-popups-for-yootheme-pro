@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
-use Popups\I18n;
+use YoolabPopups\I18n;
 use YOOtheme\Url;
 
 /**
@@ -13,13 +13,13 @@ use YOOtheme\Url;
  */
 final class AdminPage
 {
-    public const SLUG = 'popups-site';
-    private const ACTION = 'popups_open_site_page';
+    public const SLUG = 'yoolab-popups';
+    private const ACTION = 'yoolab_popups_open_site_page';
     private const INTRO = 'Add <strong>Popup</strong> elements to the private <em>Site-wide popups</em> page. Each popup '
         . 'appears on every page of the site unless its <strong>Rules</strong> tab limits it '
         . '(pages, URLs, languages, visitors, dates and, in advanced targeting, content types, categories and tags, traffic sources and countries). Other elements on that page are ignored.';
 
-    private const WELCOME = 'Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element '
+    private const WELCOME = 'Yoolab Builder Popups is active. In the YOOtheme Pro builder, add a <strong>Popup</strong> element '
         . '(group <strong>Yoolab</strong>) to any page, or set up popups for the whole site:';
 
     public function __construct(private readonly SitePage $page) {}
@@ -47,7 +47,7 @@ final class AdminPage
      */
     public function actionLinks(array $links, string $file): array
     {
-        if ($file !== plugin_basename(\dirname(__DIR__, 3) . '/popups.php') || !current_user_can('edit_theme_options')) {
+        if ($file !== plugin_basename(\dirname(__DIR__, 3) . '/yoolab-builder-popups-for-yootheme-pro.php') || !current_user_can('edit_theme_options')) {
             return $links;
         }
 
@@ -59,11 +59,11 @@ final class AdminPage
     /** Once, after activation: where to start. */
     public function activationNotice(): void
     {
-        if (!get_option('popups_activation_notice') || !current_user_can('edit_theme_options')) {
+        if (!get_option('yoolab_popups_activation_notice') || !current_user_can('edit_theme_options')) {
             return;
         }
 
-        delete_option('popups_activation_notice');
+        delete_option('yoolab_popups_activation_notice');
 
         echo '<div class="notice notice-success is-dismissible"><p>'
             // Trusted markup from the plugin's own translation files (strong only).
@@ -74,6 +74,7 @@ final class AdminPage
 
     public function handlePost(): void
     {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
             return;
         }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * The site's own last word on whether a popup is rendered, after the builder rules passed.

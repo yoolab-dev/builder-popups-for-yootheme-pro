@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Popups\Joomla;
+namespace YoolabPopups\Joomla;
 
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
-use Popups\BodyEnd;
-use Popups\SiteLayout;
+use YoolabPopups\BodyEnd;
+use YoolabPopups\SiteLayout;
 use YOOtheme\Builder;
 use YOOtheme\Config;
 

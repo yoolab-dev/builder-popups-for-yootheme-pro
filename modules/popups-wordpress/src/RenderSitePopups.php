@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
-use Popups\SiteLayout;
+use YoolabPopups\SiteLayout;
 use YOOtheme\Builder;
 use YOOtheme\Config;
 
@@ -48,7 +48,7 @@ final class RenderSitePopups
         }
 
         foreach (SiteLayout::popups($layout) as $popup) {
-            echo $this->builder->render($popup, $params);
+            echo $this->builder->render($popup, $params); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML of YOOtheme's builder; our template escapes its own fields
         }
     }
 }

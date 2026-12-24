@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Tells a page's popup card in the customizer how many site-wide popups can open by themselves as

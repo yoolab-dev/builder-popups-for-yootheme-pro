@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\I18n;
+use YoolabPopups\I18n;
 
 /** Unescaped single-quoted PHP literals. @return list<string> */
 function popupsLiterals(string $code): array
@@ -83,10 +83,10 @@ function popupsSourceStrings(): array
     preg_match_all('/\$t\(\x27([^\x27]*)\x27\)/', (string) file_get_contents("{$root}/popups/assets/picker.js"), $m);
     $strings = [...$strings, ...$m[1]];
 
-    foreach ([Popups\WordPress\AdminPage::class, Popups\Joomla\AdminPage::class] as $class) {
+    foreach ([YoolabPopups\WordPress\AdminPage::class, YoolabPopups\Joomla\AdminPage::class] as $class) {
         $strings[] = (string) (new ReflectionClassConstant($class, 'INTRO'))->getValue();
     }
-    $strings[] = (string) (new ReflectionClassConstant(Popups\WordPress\AdminPage::class, 'WELCOME'))->getValue();
+    $strings[] = (string) (new ReflectionClassConstant(YoolabPopups\WordPress\AdminPage::class, 'WELCOME'))->getValue();
 
     // Shared with YOOtheme's own files, which already translate them.
     $yootheme = ['Popup', 'Width', 'Default', 'Roles', 'Content', 'Settings', 'Advanced', 'Hours'];

@@ -321,7 +321,7 @@ foreach ($scenarios03 as $slug => $elements) {
 $pages['siteA'] = $upsert('popups-e2e-site-a', 'Popups e2e Site A', $page([$host]));
 $pages['siteB'] = $upsert('popups-e2e-site-b', 'Popups e2e Site B', $page([$host]));
 
-$site = (new Popups\WordPress\SitePage())->ensure();
+$site = (new YoolabPopups\WordPress\SitePage())->ensure();
 $only = static fn(string $slug): array => ['show_on' => "/{$slug}*", 'trigger' => 'load', 'frequency' => 'always'];
 
 // Stored the way YOOtheme's WordPress builder saves a page: rendered HTML, `<!--more-->`, then the

@@ -7,13 +7,14 @@
     <version>{{VERSION}}</version>
     <description>PLG_SYSTEM_POPUPS_XML_DESCRIPTION</description>
     <creationDate>{{DATE}}</creationDate>
+    <copyright>(C) 2026 Yoolab Builder Popups for YOOtheme Pro contributors</copyright>
     <license>MIT</license>
     <scriptfile>script.php</scriptfile>
     <files>
         <filename plugin="popups">popups.php</filename>
         <filename>script.php</filename>
         <folder>modules</folder>
-        <folder>vendor</folder>
+        <filename>autoload.php</filename>
         <folder>language</folder>
     </files>
     <config>
@@ -27,4 +28,9 @@
             </fieldset>
         </fields>
     </config>
+    <!-- Joomla's update feed: written by bin/build.sh and attached to every GitHub release, so
+         "latest" always names the newest. No spaces or line breaks inside <server>. -->
+    <updateservers>
+        <server type="extension" name="Yoolab Builder Popups for YOOtheme Pro">https://github.com/yoolab-dev/yoolab-builder-popups-for-yootheme-pro/releases/latest/download/yoolab-builder-popups-for-yootheme-pro-joomla-update.xml</server>
+    </updateservers>
 </extension>

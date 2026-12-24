@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\OptionSearch;
+use YoolabPopups\OptionSearch;
 
 $lists = [
     'pages' => [

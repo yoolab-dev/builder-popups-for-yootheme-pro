@@ -29,7 +29,7 @@ class PlgSystemPopupsInstallerScript
         }
 
         Factory::getApplication()->enqueueMessage(
-            htmlspecialchars('Builder Popups for YOOtheme Pro needs PHP 8.3 or newer (this site runs ' . PHP_VERSION . '). Nothing was installed.', ENT_QUOTES, 'UTF-8'),
+            htmlspecialchars('Yoolab Builder Popups for YOOtheme Pro needs PHP 8.3 or newer (this site runs ' . PHP_VERSION . '). Nothing was installed.', ENT_QUOTES, 'UTF-8'),
             'error',
         );
 
@@ -63,7 +63,7 @@ class PlgSystemPopupsInstallerScript
             // Never block the install: the plugin can be enabled by hand.
             $app = Factory::getApplication();
             if ($app instanceof CMSApplication) {
-                $app->enqueueMessage('Builder Popups: could not enable the plugin, enable it in System > Plugins: ' . $e->getMessage(), 'warning');
+                $app->enqueueMessage('Yoolab Builder Popups: could not enable the plugin, enable it in System > Plugins: ' . $e->getMessage(), 'warning');
             }
         }
 
@@ -107,7 +107,7 @@ class PlgSystemPopupsInstallerScript
             // Never block the uninstall: the article can be trashed by hand.
             $app = Factory::getApplication();
             if ($app instanceof CMSApplication) {
-                $app->enqueueMessage('Builder Popups: could not trash the Site-wide popups article: ' . $e->getMessage(), 'warning');
+                $app->enqueueMessage('Yoolab Builder Popups: could not trash the Site-wide popups article: ' . $e->getMessage(), 'warning');
             }
         }
 

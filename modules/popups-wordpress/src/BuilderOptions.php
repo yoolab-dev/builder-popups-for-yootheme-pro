@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
-use Popups\OptionSearch;
+use YoolabPopups\OptionSearch;
 use YOOtheme\Http\Request;
 use YOOtheme\Http\Response;
 
@@ -168,7 +168,7 @@ final class BuilderOptions
 
     /**
      * Polylang, then WPML, then the site language — the same order the site uses to tell the
-     * current language (Popups\Page).
+     * current language (YoolabPopups\Page).
      *
      * @return list<array{text: string, value: string}>
      */
@@ -185,6 +185,7 @@ final class BuilderOptions
             );
         }
 
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's hook
         $wpml = apply_filters('wpml_active_languages', null);
         if (is_array($wpml) && $wpml !== []) {
             $options = [];

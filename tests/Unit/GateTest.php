@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Popups\Gate;
-use Popups\PopupSettings;
+use YoolabPopups\Gate;
+use YoolabPopups\PopupSettings;
 
 afterEach(fn() => Gate::use(null));
 

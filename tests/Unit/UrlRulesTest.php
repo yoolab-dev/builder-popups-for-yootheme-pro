@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\UrlRules;
+use YoolabPopups\UrlRules;
 
 it('shows everywhere when no rules are set', function () {
     $rules = new UrlRules('', '');

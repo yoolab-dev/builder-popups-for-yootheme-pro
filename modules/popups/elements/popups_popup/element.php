@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace YOOtheme;
 
-use Popups\Assets;
-use Popups\Gate;
-use Popups\Nesting;
-use Popups\Page;
-use Popups\PopupSettings;
-use Popups\SiteTimezone;
-use Popups\UrlRules;
-use Popups\Visitor;
+use YoolabPopups\Assets;
+use YoolabPopups\Gate;
+use YoolabPopups\Nesting;
+use YoolabPopups\Page;
+use YoolabPopups\PopupSettings;
+use YoolabPopups\SiteTimezone;
+use YoolabPopups\UrlRules;
+use YoolabPopups\Visitor;
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- YOOtheme includes this file inside a method: these are local variables, not globals.
 
 // Joomla only: WordPress has no menu item rules (pages and URLs cover it).
 $isJoomla = class_exists(\Joomla\CMS\Factory::class);
@@ -97,6 +99,7 @@ return [
             // URL rules and past end dates are decided here (cache-safe); devices and start date in
             // the browser. The customizer always shows the popup so it can be edited.
             if (!$isCustomizer) {
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only matched against URL patterns, never printed or stored
                 $path = UrlRules::pathFromRequestUri((string) ($_SERVER['REQUEST_URI'] ?? '/'));
 
                 $settings = PopupSettings::fromProps($node->props, SiteTimezone::get());
@@ -480,7 +483,7 @@ return [
             'label' => 'Analytics',
             'type' => 'checkbox',
             'text' => 'Report open, close and convert to the site\'s analytics',
-            'description' => 'Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With YOOtheme\'s consent banner, only after the visitor accepts statistics.',
+            'description' => 'Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With a consent banner, only after the visitor accepts statistics.',
         ],
         'ab_test' => [
             'label' => 'A/B test',

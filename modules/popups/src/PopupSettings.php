@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * Normalised popup behaviour, built from the builder element's props.
@@ -389,6 +389,7 @@ final class PopupSettings
 
         foreach (preg_split('/[\s,]+/', self::text($value)) ?: [] as $entry) {
             $entry = strtolower(trim($entry));
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- shared with Joomla, where wp_parse_url() does not exist
             $host = str_contains($entry, '/') ? (string) parse_url(str_contains($entry, '://') ? $entry : "//{$entry}", PHP_URL_HOST) : $entry;
             $host = preg_replace('/^www\./', '', rtrim($host, '.')) ?? '';
 

@@ -8,16 +8,18 @@
  * @var YOOtheme\View        $this
  */
 
-use Popups\I18n;
-use Popups\Json;
-use Popups\PopupSettings;
-use Popups\Page;
-use Popups\SiteContent;
-use Popups\SiteTimezone;
-use Popups\SiteWideNotice;
-use Popups\UniqueKeys;
-use Popups\UrlRules;
-use Popups\Visitor;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- YOOtheme includes this file inside a method: these are local variables, not globals.
+
+use YoolabPopups\I18n;
+use YoolabPopups\Json;
+use YoolabPopups\PopupSettings;
+use YoolabPopups\Page;
+use YoolabPopups\SiteContent;
+use YoolabPopups\SiteTimezone;
+use YoolabPopups\SiteWideNotice;
+use YoolabPopups\UniqueKeys;
+use YoolabPopups\UrlRules;
+use YoolabPopups\Visitor;
 
 use function YOOtheme\app;
 
@@ -72,7 +74,7 @@ $popup = sprintf('<template data-popups="%s">', $escape($key))
     . sprintf('<script type="application/json" data-popups-config>%s</script>', Json::forScript($config));
 
 if (!$isCustomizer) {
-    echo $popup;
+    echo $popup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- key and texts go through $escape, settings through Json::forScript, content is YOOtheme's
 
     return;
 }
@@ -123,6 +125,7 @@ if ($config['modal'] && $config['trigger'] !== 'click' && empty($props['popups_n
     try {
         $competing = SiteWideNotice::competing(
             app(SiteContent::class)->forPreview(),
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only matched against URL patterns, never printed or stored
             UrlRules::pathFromRequestUri((string) ($_SERVER['REQUEST_URI'] ?? '/')),
             time(),
             Visitor::menuItem(),
@@ -145,7 +148,7 @@ if (!empty($props['popups_nested'])) {
     $meta .= '<div class="uk-alert uk-alert-warning">' . $escape(I18n::t('A popup inside another popup is not shown on the site. Move it out of this popup.')) . '</div>';
 }
 
-echo $this->el('div', [
+$card = $this->el('div', [
     'class' => ['popups-preview uk-card uk-card-default uk-card-body uk-margin'],
 ])($props, $attrs, $meta . $content);
-echo $popup;
+echo $card . $popup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above: every text in $meta goes through $escape

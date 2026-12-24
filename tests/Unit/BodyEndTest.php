@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Popups\BodyEnd;
+use YoolabPopups\BodyEnd;
 
 it('inserts markup before the last closing body tag', function () {
     $page = "<html><body><p>a</p><script>'</body>'</script>\n</BODY></html>";

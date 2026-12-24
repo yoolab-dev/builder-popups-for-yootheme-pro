@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
-use Popups\SiteContent;
+use YoolabPopups\SiteContent;
 
 final class WordPressSiteContent implements SiteContent
 {

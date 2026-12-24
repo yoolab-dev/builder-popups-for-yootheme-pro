@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Popups;
+namespace YoolabPopups;
 
 /**
  * What the current page shows, for the content rules: its content type, its categories and tags,
@@ -46,6 +46,7 @@ final class Page
         } catch (\Throwable $e) {
             // Never break a page over a rule: unknown context. Logged, because content type,
             // category and language rules then stop applying on this page.
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- an operational error, for the site's log
             error_log(sprintf(
                 'popups event=page.context_failed error="%s"',
                 addcslashes(get_class($e) . ': ' . $e->getMessage(), '"\\'),
@@ -91,6 +92,7 @@ final class Page
         // Polylang, then WPML, then the site locale.
         $language = match (true) {
             function_exists('pll_current_language') => (string) pll_current_language('locale'),
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's hook
             has_filter('wpml_current_language') !== false => (string) apply_filters('wpml_current_language', null),
             default => get_locale(),
         };

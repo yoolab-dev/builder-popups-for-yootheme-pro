@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Popups\WordPress;
+namespace YoolabPopups\WordPress;
 
-use Popups\SiteLayout;
+use YoolabPopups\SiteLayout;
 
 /**
  * The private "Site-wide popups" page. It is edited with the YOOtheme builder like any page; its
@@ -12,10 +12,12 @@ use Popups\SiteLayout;
  */
 final class SitePage
 {
-    public const OPTION = 'popups_site_page';
+    public const OPTION = 'yoolab_popups_site_page';
 
     public function find(): ?\WP_Post
     {
+        // Up to 0.9.1 the id was stored under another name (cheap: WordPress remembers missing options).
+        OlderCopy::moveOption();
         $id = (int) get_option(self::OPTION, 0);
         $post = $id > 0 ? get_post($id) : null;
 
@@ -48,7 +50,7 @@ final class SitePage
         ], true);
 
         if (is_wp_error($id)) {
-            throw new \RuntimeException('popups: could not create the Site-wide popups page: ' . $id->get_error_message());
+            throw new \RuntimeException('popups: could not create the Site-wide popups page: ' . $id->get_error_message()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- exception text, not output
         }
 
         update_option(self::OPTION, $id, false);
@@ -56,7 +58,7 @@ final class SitePage
         $post = get_post($id);
 
         if (!$post instanceof \WP_Post) {
-            throw new \RuntimeException("popups: Site-wide popups page {$id} vanished after creation");
+            throw new \RuntimeException("popups: Site-wide popups page {$id} vanished after creation"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- exception text, not output
         }
 
         return $post;
