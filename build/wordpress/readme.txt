@@ -72,7 +72,7 @@ Delete the older copy only while the new one is active. Otherwise the Site-wide 
 
 == Changelog ==
 
-= {{VERSION}} =
+= 0.10.0 =
 * Changed: the plugin is now called Yoolab Builder Popups for YOOtheme Pro, with folder and text domain `yoolab-builder-popups-for-yootheme-pro`. Copies installed from GitHub are detected and their popups kept.
 * Added: a notice on the Plugins and Themes screens when YOOtheme Pro is not the active theme.
 * Fixed: the help text of the Analytics field names every supported consent banner.

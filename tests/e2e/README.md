@@ -174,6 +174,11 @@ Result 2026-12-24 (0.9.1-dev, YOOtheme Pro 5.0.60, WordPress 7.2, Joomla 6.2.2):
 Joomla 171/171 with three new checks: a `popups:beforeopen` listener that opens another modal never
 stacks two, the popup that waited is announced once, and `close()` + `open()` in the same tick keep
 one modal at a time.
+Result 2026-12-24 (0.10.0-dev, same versions, installed over the released 0.9.1): WordPress 168/168,
+Joomla 171/171, picker 54/54 and 38/38 (2 skipped). WordPress: both copies active, older one
+deactivated and deleted (WP-CLI and `delete_plugins()`): the Site-wide popups page stays; uninstall
+trashes it and leaves no option. Joomla: updated in place, `vendor/` gone, a newer version in a local
+copy of the feed is offered. Plugin Check 2.2.0: nothing found. JED Checker 3.3.0: no error.
 
 ## Consent banners from other plugins (WordPress, manual, 2026-12-13)
 
