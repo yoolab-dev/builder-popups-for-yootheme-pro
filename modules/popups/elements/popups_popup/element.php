@@ -480,7 +480,7 @@ return [
             'label' => 'Analytics',
             'type' => 'checkbox',
             'text' => 'Report open, close and convert to the site\'s analytics',
-            'description' => 'Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With YOOtheme\'s consent banner, only after the visitor accepts statistics.',
+            'description' => 'Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With a consent banner, only after the visitor accepts statistics.',
         ],
         'ab_test' => [
             'label' => 'A/B test',

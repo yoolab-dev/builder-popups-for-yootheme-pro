@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Fixed
+
+- The help text of the Analytics field named only YOOtheme's consent banner; any supported one
+  counts (YOOtheme, Complianz, CookieYes or the site's own). Translations updated.
+
 ## [0.9.1] - 2026-12-24
 
 ### Changed

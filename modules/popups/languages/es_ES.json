@@ -48,7 +48,7 @@
     "Optional. Wins over \"Show in countries\". Ignored when the country is unknown.": "Opcional. Prevalece sobre «Mostrar en países». Se ignora si el país es desconocido.",
     "Analytics": "Analítica",
     "Report open, close and convert to the site's analytics": "Informar de apertura, cierre y conversión a la analítica del sitio",
-    "Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With YOOtheme's consent banner, only after the visitor accepts statistics.": "Envía eventos a la herramienta que el sitio ya carga (Google Tag Manager / gtag, Matomo, Plausible, Umami). No se carga ni se envía nada a otro sitio. Con el aviso de consentimiento de YOOtheme, solo después de que el visitante acepte las estadísticas.",
+    "Sends events to the tool the site already loads (Google Tag Manager / gtag, Matomo, Plausible, Umami). Nothing is loaded or sent elsewhere. With a consent banner, only after the visitor accepts statistics.": "Envía eventos a la herramienta que el sitio ya carga (Google Tag Manager / gtag, Matomo, Plausible, Umami). No se carga ni se envía nada a otro sitio. Con un aviso de consentimiento, solo después de que el visitante acepte las estadísticas.",
     "Popup key": "Clave de la ventana emergente",
     "Rules": "Reglas",
     "Close": "Cerrar",
